@@ -1,9 +1,7 @@
-node_modules
-.next
-.git
-Reference
-*.mov
-Logo
-logo 2
-reel
-ClickRise_Website_Brief.md
+/node_modules
+/.next
+/.git
+/Reference
+/*.mov
+/reel
+/ClickRise_Website_Brief.md
