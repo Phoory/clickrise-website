@@ -1,19 +1,6 @@
 import type { ServiceDetailSpec } from "@/data/services";
-import { Tilt3DCard } from "./Tilt3DCard";
 
 export function ServiceVisualDiagram({
-  type,
-}: {
-  type: ServiceDetailSpec["visualType"];
-}) {
-  return (
-    <Tilt3DCard maxTilt={6} className="rounded-3xl">
-      <ServiceVisualDiagramInner type={type} />
-    </Tilt3DCard>
-  );
-}
-
-function ServiceVisualDiagramInner({
   type,
 }: {
   type: ServiceDetailSpec["visualType"];
