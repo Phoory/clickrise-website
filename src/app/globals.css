@@ -566,12 +566,109 @@ body {
   animation: 15s infinite gradient;
 }
 
+/* 3D Perspective Stage, Depth Layers & Scroll Unfold */
+.stage-3d {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.depth-sm {
+  transform: translateZ(16px);
+}
+
+.depth-md {
+  transform: translateZ(28px);
+}
+
+.depth-lg {
+  transform: translateZ(46px);
+}
+
+.hero-3d-grid {
+  position: absolute;
+  inset: -20% -10% 0 -10%;
+  z-index: -10;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--accent) 13%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--accent) 13%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(780px) rotateX(62deg) translateY(-10%);
+  transform-origin: center top;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 10%, transparent 80%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 10%, transparent 80%);
+  animation: gridDrift3d 18s linear infinite;
+}
+
+@keyframes gridDrift3d {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 56px; }
+}
+
+@keyframes float3d {
+  0%, 100% {
+    transform: translateZ(46px) translateY(0px) rotateX(4deg) rotateY(-6deg);
+  }
+  50% {
+    transform: translateZ(56px) translateY(-9px) rotateX(-5deg) rotateY(8deg);
+  }
+}
+
+@keyframes orbit3d {
+  0% {
+    transform: rotateX(70deg) rotateY(-12deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(70deg) rotateY(-12deg) rotateZ(360deg);
+  }
+}
+
+.animate-float3d {
+  animation: float3d 5.5s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.animate-orbit3d {
+  animation: orbit3d 22s linear infinite;
+  transform-style: preserve-3d;
+}
+
+.reveal-3d {
+  opacity: 0;
+  transform: perspective(1000px) rotateX(9deg) translateY(28px) scale(0.97);
+  transform-origin: center top;
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-3d.is-visible {
+  opacity: 1;
+  transform: perspective(1000px) rotateX(0deg) translateY(0px) scale(1);
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  .reveal-3d {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-3d-grid,
+  .animate-float3d,
+  .animate-orbit3d {
+    animation: none;
   }
 
   .client-logo-marquee {

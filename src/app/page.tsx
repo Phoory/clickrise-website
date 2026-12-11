@@ -9,6 +9,9 @@ import {
 } from "lucide-react";
 import { PortfolioReel } from "@/components/PortfolioReel";
 import { InverseCtaBanner } from "@/components/InverseCtaBanner";
+import { Hero3DStage } from "@/components/Hero3DStage";
+import { Tilt3DCard } from "@/components/Tilt3DCard";
+import { Reveal3D } from "@/components/Reveal3D";
 import { siteConfig } from "@/data/site-config";
 import { homepageBentoServices, type BentoServiceCard } from "@/data/services";
 import { heroReel, studioIntroReel } from "@/data/work";
@@ -54,12 +57,13 @@ export default function HomePage() {
 
   return (
     <main id="main-content" className="overflow-hidden bg-background text-foreground">
-      {/* Section 1: Hero (Above the Fold) */}
+      {/* Section 1: Hero (Above the Fold + Interactive 3D Stage) */}
       <section className="relative isolate overflow-hidden pb-16 pt-32 sm:pt-36 lg:pb-24 lg:pt-44">
         <div
           aria-hidden="true"
           className="site-hero-glow absolute inset-0 -z-10"
         />
+        <div aria-hidden="true" className="hero-3d-grid" />
 
         <div className="site-container">
           <div className="grid items-center gap-14 lg:grid-cols-[1.02fr_.98fr] lg:gap-12">
@@ -107,33 +111,8 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Column: 9:16 Showreel */}
-            <div className="relative mx-auto w-full max-w-[360px] lg:ml-auto">
-              <PortfolioReel
-                src={heroReel.src}
-                title={heroReel.title}
-                category={heroReel.category}
-                description={heroReel.description}
-                showCaption={false}
-              />
-
-              <Link
-                href="/work"
-                className="group mt-5 flex items-center justify-between gap-4 border-b border-border pb-4"
-              >
-                <div>
-                  <p className="text-[0.62rem] font-extrabold uppercase tracking-[0.2em] text-muted">
-                    {heroReel.category}
-                  </p>
-                  <p className="mt-1 text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-accent">
-                    {heroReel.title}
-                  </p>
-                </div>
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent transition-colors group-hover:bg-accent group-hover:text-white">
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
-              </Link>
-            </div>
+            {/* Right Column: Interactive 3D Showreel Stage */}
+            <Hero3DStage reel={heroReel} />
           </div>
         </div>
       </section>
@@ -155,81 +134,86 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 3: Services Bento Grid ("What we do") */}
+      {/* Section 3: Services Bento Grid ("What we do") with 3D Tilt & Depth */}
       <section className="site-container py-24 lg:py-32">
-        <div className="mb-12 grid gap-7 lg:grid-cols-[1fr_.72fr] lg:items-end">
-          <div>
-            <p className="site-eyebrow mb-5">What we do</p>
-            <h2 className="site-heading">
-              Every touchpoint should feel like{" "}
-              <span className="text-accent">your brand.</span>
-            </h2>
+        <Reveal3D>
+          <div className="mb-12 grid gap-7 lg:grid-cols-[1fr_.72fr] lg:items-end">
+            <div>
+              <p className="site-eyebrow mb-5">What we do</p>
+              <h2 className="site-heading">
+                Every touchpoint should feel like{" "}
+                <span className="text-accent">your brand.</span>
+              </h2>
+            </div>
+            <p className="max-w-xl text-sm leading-7 text-foreground-soft lg:justify-self-end lg:text-base">
+              We bring the pieces of your online presence into one clear direction
+              — from your website and social reels to paid campaigns across Delhi
+              NCR.
+            </p>
           </div>
-          <p className="max-w-xl text-sm leading-7 text-foreground-soft lg:justify-self-end lg:text-base">
-            We bring the pieces of your online presence into one clear direction
-            — from your website and social reels to paid campaigns across Delhi
-            NCR.
-          </p>
-        </div>
+        </Reveal3D>
 
         <div className="grid gap-4 md:grid-cols-2">
-          {homepageBentoServices.map((card) => {
+          {homepageBentoServices.map((card, idx) => {
             const Icon = serviceIcons[card.icon];
             return (
-              <Link
-                key={card.number}
-                href={card.href}
-                className="site-card group relative flex min-h-[290px] flex-col overflow-hidden p-7 sm:p-9"
-              >
-                <span
-                  aria-hidden="true"
-                  className="site-outline-number absolute right-7 top-3 text-7xl font-black tracking-[-0.09em]"
-                >
-                  {card.number}
-                </span>
-
-                <div className="mb-12 flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-soft text-accent">
-                  <Icon className="h-5 w-5" />
-                </div>
-
-                <p className="mb-3 text-[0.64rem] font-extrabold uppercase tracking-[0.15em] text-accent">
-                  {card.overline}
-                </p>
-
-                <div className="flex items-end justify-between gap-4">
-                  <div>
-                    <h3 className="text-2xl font-extrabold tracking-[-0.05em] text-foreground sm:text-3xl">
-                      {card.title}
-                    </h3>
-                    <p className="mt-3 max-w-[480px] text-sm leading-7 text-foreground-soft">
-                      {card.description}
-                    </p>
-                  </div>
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border text-foreground transition-all group-hover:border-accent group-hover:bg-accent group-hover:text-white">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
-                </div>
-
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {card.tags.map((tag) => (
+              <Reveal3D key={card.number} delayMs={idx * 85}>
+                <Tilt3DCard maxTilt={6} className="h-full rounded-[1.25rem]">
+                  <Link
+                    href={card.href}
+                    className="site-card preserve-3d group relative flex h-full min-h-[290px] flex-col overflow-hidden p-7 sm:p-9"
+                  >
                     <span
-                      key={tag}
-                      className="rounded-full border border-border px-3 py-1 text-[0.62rem] font-semibold text-muted"
+                      aria-hidden="true"
+                      className="site-outline-number depth-md absolute right-7 top-3 text-7xl font-black tracking-[-0.09em]"
                     >
-                      {tag}
+                      {card.number}
                     </span>
-                  ))}
-                </div>
-              </Link>
+
+                    <div className="depth-md mb-12 flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-soft text-accent">
+                      <Icon className="h-5 w-5" />
+                    </div>
+
+                    <p className="depth-sm mb-3 text-[0.64rem] font-extrabold uppercase tracking-[0.15em] text-accent">
+                      {card.overline}
+                    </p>
+
+                    <div className="depth-sm flex items-end justify-between gap-4">
+                      <div>
+                        <h3 className="text-2xl font-extrabold tracking-[-0.05em] text-foreground sm:text-3xl">
+                          {card.title}
+                        </h3>
+                        <p className="mt-3 max-w-[480px] text-sm leading-7 text-foreground-soft">
+                          {card.description}
+                        </p>
+                      </div>
+                      <span className="depth-md flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border text-foreground transition-all group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
+                    </div>
+
+                    <div className="depth-sm mt-6 flex flex-wrap gap-2">
+                      {card.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full border border-border px-3 py-1 text-[0.62rem] font-semibold text-muted"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </Link>
+                </Tilt3DCard>
+              </Reveal3D>
             );
           })}
         </div>
       </section>
 
-      {/* Section 4: About the Studio (+ Intro Reel) */}
+      {/* Section 4: About the Studio (+ 3D Tilted Intro Reel) */}
       <section className="border-y border-border bg-surface py-24 lg:py-28">
         <div className="site-container grid items-center gap-12 lg:grid-cols-[1fr_.72fr] lg:gap-20">
-          <div className="max-w-2xl">
+          <Reveal3D className="max-w-2xl">
             <p className="site-eyebrow mb-5">About the studio</p>
             <h2 className="site-heading">
               About ClickRise <span className="text-accent">Productions.</span>
@@ -254,20 +238,25 @@ export default function HomePage() {
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
-          </div>
+          </Reveal3D>
 
-          <div className="mx-auto w-full max-w-[340px] lg:justify-self-end">
-            <PortfolioReel
-              src={studioIntroReel.src}
-              title={studioIntroReel.title}
-              category={studioIntroReel.category}
-              description={studioIntroReel.description}
-              showCaption={false}
-            />
+          <Reveal3D
+            delayMs={120}
+            className="mx-auto w-full max-w-[340px] lg:justify-self-end"
+          >
+            <Tilt3DCard maxTilt={6} scale={1.02}>
+              <PortfolioReel
+                src={studioIntroReel.src}
+                title={studioIntroReel.title}
+                category={studioIntroReel.category}
+                description={studioIntroReel.description}
+                showCaption={false}
+              />
+            </Tilt3DCard>
             <p className="mt-4 text-center text-xs font-semibold uppercase tracking-[0.14em] text-muted">
               {studioIntroReel.title}
             </p>
-          </div>
+          </Reveal3D>
         </div>
       </section>
 
@@ -325,10 +314,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 6: Google Reviews / Social Proof Card */}
+      {/* Section 6: Google Reviews / Social Proof Card (3D Tilt) */}
       <section className="border-y border-border bg-surface py-20 lg:py-24">
         <div className="site-container grid items-center gap-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-16">
-          <div>
+          <Reveal3D>
             <p className="site-eyebrow mb-5">Client feedback · Google</p>
             <h2 className="site-heading">
               Good work is better{" "}
@@ -339,65 +328,69 @@ export default function HomePage() {
               Delhi NCR who trust ClickRise Productions with their digital
               presence, shoots and growth campaigns.
             </p>
-          </div>
+          </Reveal3D>
 
-          <div className="rounded-3xl border border-border bg-background p-7 shadow-[0_18px_56px_rgba(0,0,0,0.06)] sm:p-9">
-            <div className="flex flex-wrap items-start justify-between gap-6">
-              <div>
-                <p className="text-[0.64rem] font-extrabold uppercase tracking-[0.18em] text-muted">
-                  {siteConfig.brandName} on Google
-                </p>
-                <div className="mt-3 flex items-baseline gap-2">
-                  <span className="text-6xl font-extrabold leading-none tracking-[-0.075em] text-foreground">
-                    {siteConfig.googleReviews.rating}
-                  </span>
-                  <span className="text-lg font-bold text-muted">
-                    / {siteConfig.googleReviews.outOf}
-                  </span>
+          <Reveal3D delayMs={100}>
+            <Tilt3DCard maxTilt={5} className="rounded-3xl">
+              <div className="preserve-3d rounded-3xl border border-border bg-background p-7 shadow-[0_18px_56px_rgba(0,0,0,0.06)] sm:p-9">
+                <div className="flex flex-wrap items-start justify-between gap-6">
+                  <div className="depth-md">
+                    <p className="text-[0.64rem] font-extrabold uppercase tracking-[0.18em] text-muted">
+                      {siteConfig.brandName} on Google
+                    </p>
+                    <div className="mt-3 flex items-baseline gap-2">
+                      <span className="text-6xl font-extrabold leading-none tracking-[-0.075em] text-foreground">
+                        {siteConfig.googleReviews.rating}
+                      </span>
+                      <span className="text-lg font-bold text-muted">
+                        / {siteConfig.googleReviews.outOf}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-xs font-medium text-muted">
+                      {siteConfig.googleReviews.caption}
+                    </p>
+                  </div>
+
+                  <div className="depth-md text-left sm:text-right">
+                    <p
+                      aria-label="5 out of 5 stars"
+                      className="text-3xl tracking-[0.12em] text-[#E5A62B]"
+                    >
+                      ★★★★★
+                    </p>
+                    <p className="mt-2 text-xs font-semibold text-muted">
+                      Google customer rating
+                    </p>
+                  </div>
                 </div>
-                <p className="mt-2 text-xs font-medium text-muted">
-                  {siteConfig.googleReviews.caption}
-                </p>
-              </div>
 
-              <div className="text-left sm:text-right">
-                <p
-                  aria-label="5 out of 5 stars"
-                  className="text-3xl tracking-[0.12em] text-[#E5A62B]"
-                >
-                  ★★★★★
-                </p>
-                <p className="mt-2 text-xs font-semibold text-muted">
-                  Google customer rating
-                </p>
+                <div className="depth-sm mt-7 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-xs leading-5 text-muted">
+                    {siteConfig.googleReviews.helperText}
+                  </p>
+                  {googleHasUrl ? (
+                    <a
+                      href={siteConfig.googleReviews.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="site-button-primary !min-h-0 !px-5 !py-3 text-xs shrink-0"
+                    >
+                      {siteConfig.googleReviews.ctaLabel}
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  ) : (
+                    <Link
+                      href="/free-consultation"
+                      className="site-button-primary !min-h-0 !px-5 !py-3 text-xs shrink-0"
+                    >
+                      Book a strategy call
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                  )}
+                </div>
               </div>
-            </div>
-
-            <div className="mt-7 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs leading-5 text-muted">
-                {siteConfig.googleReviews.helperText}
-              </p>
-              {googleHasUrl ? (
-                <a
-                  href={siteConfig.googleReviews.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="site-button-primary !min-h-0 !px-5 !py-3 text-xs shrink-0"
-                >
-                  {siteConfig.googleReviews.ctaLabel}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              ) : (
-                <Link
-                  href="/free-consultation"
-                  className="site-button-primary !min-h-0 !px-5 !py-3 text-xs shrink-0"
-                >
-                  Book a strategy call
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-              )}
-            </div>
-          </div>
+            </Tilt3DCard>
+          </Reveal3D>
         </div>
       </section>
 
@@ -428,81 +421,85 @@ export default function HomePage() {
           </div>
 
           <div className="border-t border-border">
-            {processSteps.map((step) => (
-              <div
-                key={step.number}
-                className="grid gap-4 border-b border-border py-7 sm:grid-cols-[76px_1fr] sm:gap-6 sm:py-9"
-              >
-                <span className="text-sm font-black tracking-tight text-accent">
-                  {step.number}
-                </span>
-                <div className="grid gap-3 sm:grid-cols-[.7fr_1fr] sm:items-start">
-                  <h3 className="text-2xl font-bold tracking-[-0.045em] text-foreground">
-                    {step.title}
-                  </h3>
-                  <p className="max-w-md text-sm leading-7 text-foreground-soft">
-                    {step.description}
-                  </p>
+            {processSteps.map((step, idx) => (
+              <Reveal3D key={step.number} delayMs={idx * 70}>
+                <div className="grid gap-4 border-b border-border py-7 sm:grid-cols-[76px_1fr] sm:gap-6 sm:py-9">
+                  <span className="text-sm font-black tracking-tight text-accent">
+                    {step.number}
+                  </span>
+                  <div className="grid gap-3 sm:grid-cols-[.7fr_1fr] sm:items-start">
+                    <h3 className="text-2xl font-bold tracking-[-0.045em] text-foreground">
+                      {step.title}
+                    </h3>
+                    <p className="max-w-md text-sm leading-7 text-foreground-soft">
+                      {step.description}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              </Reveal3D>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Section 8: Insights / Blog Preview Grid */}
+      {/* Section 8: Insights / Blog Preview Grid (3D Unfold + Tilt) */}
       <section className="border-y border-border bg-surface py-24 lg:py-28">
         <div className="site-container">
-          <div className="mb-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="site-eyebrow mb-5">Ideas worth sharing</p>
-              <h2 className="site-heading">
-                Useful thinking for{" "}
-                <span className="text-accent">what&apos;s next.</span>
-              </h2>
+          <Reveal3D>
+            <div className="mb-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="site-eyebrow mb-5">Ideas worth sharing</p>
+                <h2 className="site-heading">
+                  Useful thinking for{" "}
+                  <span className="text-accent">what&apos;s next.</span>
+                </h2>
+              </div>
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-2 text-sm font-bold text-accent transition-colors hover:text-accent-strong"
+              >
+                Explore all insights
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
             </div>
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-2 text-sm font-bold text-accent transition-colors hover:text-accent-strong"
-            >
-              Explore all insights
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </div>
+          </Reveal3D>
 
           <div className="grid gap-5 md:grid-cols-3">
-            {featuredInsights.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="group overflow-hidden rounded-2xl border border-border bg-background transition-all duration-300 hover:-translate-y-1 hover:border-accent/50"
-              >
-                <div className="relative flex aspect-[1.55] items-end justify-between bg-surface-soft p-6">
-                  <span className="text-5xl font-black tracking-[-0.08em] text-accent/30">
-                    {post.number}
-                  </span>
-                  <span className="text-[0.58rem] font-bold uppercase tracking-[0.16em] text-accent/75">
-                    ClickRise insight
-                  </span>
-                </div>
+            {featuredInsights.map((post, idx) => (
+              <Reveal3D key={post.slug} delayMs={idx * 90}>
+                <Tilt3DCard maxTilt={6} className="h-full rounded-2xl">
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="preserve-3d group block h-full overflow-hidden rounded-2xl border border-border bg-background transition-all duration-300 hover:border-accent/50"
+                  >
+                    <div className="relative flex aspect-[1.55] items-end justify-between bg-surface-soft p-6">
+                      <span className="depth-md text-5xl font-black tracking-[-0.08em] text-accent/30">
+                        {post.number}
+                      </span>
+                      <span className="depth-sm text-[0.58rem] font-bold uppercase tracking-[0.16em] text-accent/75">
+                        ClickRise insight
+                      </span>
+                    </div>
 
-                <div className="p-6">
-                  <div className="flex items-center justify-between gap-2 text-[0.64rem] font-bold uppercase tracking-[0.13em]">
-                    <span className="text-accent">{post.category}</span>
-                    <span className="text-muted">{post.date}</span>
-                  </div>
-                  <h3 className="mt-3 line-clamp-2 text-xl font-bold tracking-[-0.03em] text-foreground transition-colors group-hover:text-accent">
-                    {post.title}
-                  </h3>
-                  <p className="mt-3 line-clamp-3 text-sm leading-6 text-foreground-soft">
-                    {post.excerpt}
-                  </p>
-                  <p className="mt-5 inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-foreground transition-colors group-hover:text-accent">
-                    Read article
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </p>
-                </div>
-              </Link>
+                    <div className="depth-sm p-6">
+                      <div className="flex items-center justify-between gap-2 text-[0.64rem] font-bold uppercase tracking-[0.13em]">
+                        <span className="text-accent">{post.category}</span>
+                        <span className="text-muted">{post.date}</span>
+                      </div>
+                      <h3 className="mt-3 line-clamp-2 text-xl font-bold tracking-[-0.03em] text-foreground transition-colors group-hover:text-accent">
+                        {post.title}
+                      </h3>
+                      <p className="mt-3 line-clamp-3 text-sm leading-6 text-foreground-soft">
+                        {post.excerpt}
+                      </p>
+                      <p className="mt-5 inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-foreground transition-colors group-hover:text-accent">
+                        Read article
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </p>
+                    </div>
+                  </Link>
+                </Tilt3DCard>
+              </Reveal3D>
             ))}
           </div>
         </div>
