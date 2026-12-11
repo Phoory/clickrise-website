@@ -127,7 +127,7 @@ export function PortfolioReel({
               muted
               playsInline
               loop
-              preload="metadata"
+              preload="none"
               onClick={toggleMute}
               onPlay={() => setIsPlaying(true)}
               onPause={() => setIsPlaying(false)}
