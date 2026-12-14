@@ -18,8 +18,46 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
-    slug: "google-ads-agency-noida-delhi-ncr-checklist",
+    slug: "best-social-media-marketing-agency-in-noida-guide",
     number: "01",
+    title: "How to Choose the Best Social Media Marketing Agency in Noida (2026 Guide)",
+    excerpt:
+      "Comparing social media marketing agencies in Noida? Use this practical checklist covering on-site shoots, Reels retention, Meta Ads ROI, and transparent pricing.",
+    category: "Social Media Marketing",
+    tags: [
+      "social media marketing agency in noida",
+      "social media marketing agencies in noida",
+      "instagram reels noida",
+      "meta ads noida",
+    ],
+    date: "Dec 14, 2026",
+    readTime: "7 min read",
+    featured: true,
+    isNew: true,
+    sections: [
+      {
+        heading: "What Separates Top Social Media Marketing Agencies in Noida",
+        paragraphs: [
+          "Noida is packed with cafes in Sector 18 and 104, B2B and SaaS firms in Sector 62, 63, and 135, clinics across Greater Noida, and fast-growing D2C brands. Generic stock templates no longer stand out in local feeds.",
+          "The strongest social media marketing agency in Noida pairs creative strategy with in-house on-location filming, sharp Reels editing, and measurable Meta Ads lead generation.",
+        ],
+        bullets: [
+          "Ask whether the agency shoots on-location in Noida with their own lighting and audio crew instead of outsourcing.",
+          "Check if monthly reports track real enquiries, WhatsApp clicks, and cost per lead rather than vanity reach alone.",
+          "Confirm your ad account and page assets remain 100% owned by your business.",
+        ],
+      },
+      {
+        heading: "Typical Social Media Retainer Pricing in Noida",
+        paragraphs: [
+          "Most reputable Noida agencies structure monthly packages between ₹20,000–₹25,000 for consistent posting calendars and ₹40,000+ when monthly on-site 4K shoot days, high-volume Instagram Reels, and Meta Ads optimization are included.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "google-ads-agency-noida-delhi-ncr-checklist",
+    number: "02",
     title: "Google Ads in Noida & Delhi NCR: 9 Checks Before You Increase Ad Spend",
     excerpt:
       "Before raising your Google Ads budget, audit keyword intent, conversion tracking, negative lists, and landing page speed so every click counts.",
@@ -27,7 +65,7 @@ export const blogPosts: BlogPost[] = [
     tags: ["google ads", "noida marketing", "lead generation", "ppc checklist"],
     date: "Dec 11, 2026",
     readTime: "8 min read",
-    featured: true,
+    featured: false,
     isNew: true,
     sections: [
       {

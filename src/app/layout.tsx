@@ -22,15 +22,17 @@ const SITE_URL = "https://www.clickriseproductions.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${siteConfig.brandName} | Creative & Digital Agency Noida · Delhi NCR`,
+    default: `${siteConfig.brandName} | Social Media Marketing & Digital Agency in Noida`,
     template: `%s | ${siteConfig.brandName}`,
   },
   description:
-    "ClickRise Productions is a Noida-based creative and digital marketing agency serving Delhi NCR with website development, social media management, photo & video production, and performance marketing.",
+    "ClickRise Productions is a social media marketing agency in Noida serving Delhi NCR with Instagram Reels production, on-site shoots, Meta & Google Ads, and high-converting websites.",
   alternates: {
     canonical: "/",
   },
   keywords: [
+    "social media marketing agency in Noida",
+    "social media marketing agencies in Noida",
     "ClickRise Productions",
     "clickriseproductions",
     "digital marketing agency Noida",
@@ -54,9 +56,9 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: siteConfig.brandName,
-    title: `${siteConfig.brandName} | Creative & Digital Agency Noida · Delhi NCR`,
+    title: `${siteConfig.brandName} | Social Media Marketing & Digital Agency in Noida`,
     description:
-      "Strategy, content production, web development, and digital marketing from our Noida studio serving Delhi NCR.",
+      "Noida-based social media marketing, Instagram Reels production, web development, and performance marketing agency serving Delhi NCR.",
     images: [
       {
         url: "/logo/clickrise-light.png",
@@ -68,9 +70,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.brandName} | Creative & Digital Agency Noida · Delhi NCR`,
+    title: `${siteConfig.brandName} | Social Media Marketing & Digital Agency in Noida`,
     description:
-      "Strategy, content production, web development, and digital marketing serving Noida & Delhi NCR.",
+      "Social media marketing, Reels production, web development, and performance ads in Noida & Delhi NCR.",
     images: ["/logo/clickrise-light.png"],
   },
 };
@@ -79,18 +81,55 @@ const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: siteConfig.brandName,
-  alternateName: ["ClickRise", "clickriseproductions"],
+  alternateName: [
+    "ClickRise",
+    "clickriseproductions",
+    "ClickRise Social Media Marketing Agency Noida",
+  ],
   url: SITE_URL,
   logo: `${SITE_URL}/logo/clickrise-light.png`,
+  image: `${SITE_URL}/logo/clickrise-light.png`,
   email: siteConfig.email,
   telephone: "+918527912149",
+  priceRange: "₹₹",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Noida",
     addressRegion: "UP",
     addressCountry: "IN",
   },
-  areaServed: siteConfig.serviceCities,
+  areaServed: [
+    "Noida",
+    "Greater Noida",
+    "Noida Sector 18",
+    "Noida Sector 62",
+    "Noida Sector 63",
+    "Delhi",
+    "Gurgaon",
+    "Ghaziabad",
+    "Delhi NCR",
+  ],
+  serviceType: [
+    "Social Media Marketing",
+    "Instagram Reels Production",
+    "Digital Marketing",
+    "Website Development",
+    "Photo & Video Production",
+  ],
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "18:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: "Saturday",
+      opens: "10:00",
+      closes: "16:00",
+    },
+  ],
 };
 
 const themeInitScript = `

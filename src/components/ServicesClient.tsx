@@ -303,10 +303,14 @@ export function ServicesClient() {
                   </li>
                   <li>
                     <Link
-                      href="/delhi/social-media-management"
+                      href={
+                        city === "Noida"
+                          ? "/social-media-marketing-agency-noida"
+                          : "/delhi/social-media-management"
+                      }
                       className="hover:text-accent"
                     >
-                      Social Media Management →
+                      Social Media Marketing →
                     </Link>
                   </li>
                   <li>

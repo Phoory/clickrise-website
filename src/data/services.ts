@@ -82,11 +82,11 @@ export const homepageBentoServices: BentoServiceCard[] = [
   },
   {
     number: "02",
-    overline: "SOCIAL MEDIA MANAGEMENT",
+    overline: "SOCIAL MEDIA MARKETING · NOIDA",
     title: "Brand presence",
     description:
-      "Consistent social content, platform management and creative direction that keeps your brand in the conversation.",
-    href: "/delhi/social-media-management",
+      "Consistent social content, on-site Noida reels production and Meta Ads that keep your brand generating enquiries.",
+    href: "/social-media-marketing-agency-noida",
     icon: "megaphone",
     tags: ["Content", "Reels", "Community"],
   },
@@ -123,9 +123,9 @@ export const dropdownServiceLinks: {
     label: "Website development",
   },
   {
-    href: "/delhi/social-media-management",
+    href: "/social-media-marketing-agency-noida",
     slug: "social-media-management",
-    label: "Social media management",
+    label: "Social media marketing (Noida)",
   },
   {
     href: "/delhi/photo-videography",
@@ -215,7 +215,7 @@ export const servicesPageShowcases: ServicesPageShowcase[] = [
     summaryNote: "Planned around your audience",
     includedTags: ["Content Calendar", "Reels & Carousels", "Community", "Monthly Reporting"],
     quoteHref: "/free-consultation",
-    detailHref: "/delhi/social-media-management",
+    detailHref: "/social-media-marketing-agency-noida",
     accordionId: "accordion-social-media",
     accordionColumns: [
       {

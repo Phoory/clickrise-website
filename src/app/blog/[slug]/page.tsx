@@ -78,7 +78,14 @@ export default async function BlogArticlePage({
           ))}
 
           <blockquote>
-            Need help executing this for your business in {siteConfig.regionLabel}?{" "}
+            Looking for a{" "}
+            <Link
+              href="/social-media-marketing-agency-noida"
+              className="font-bold text-accent underline"
+            >
+              social media marketing agency in Noida
+            </Link>{" "}
+            or need help executing this in {siteConfig.regionLabel}?{" "}
             <Link href="/free-consultation" className="font-bold text-accent underline">
               Book a free 30-minute strategy session →
             </Link>
