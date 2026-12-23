@@ -118,7 +118,7 @@ export default function HomePage() {
               />
 
               <Link
-                href="/free-consultation"
+                href="/services"
                 className="group mt-5 flex items-center justify-between gap-4 border-b border-border pb-4"
               >
                 <div>
