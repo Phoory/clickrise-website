@@ -16,7 +16,6 @@ import { siteConfig } from "@/data/site-config";
 
 const exploreLinks = [
   { href: "/about", label: "Studio" },
-  { href: "/work", label: "Selected work" },
   { href: "/blog", label: "Insights" },
   { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },

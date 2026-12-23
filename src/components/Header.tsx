@@ -25,7 +25,6 @@ import { siteConfig } from "@/data/site-config";
 
 const mainLinks = [
   { href: "/about", label: "Studio" },
-  { href: "/work", label: "Work" },
   { href: "/blog", label: "Insights" },
   { href: "/contact", label: "Contact" },
 ];

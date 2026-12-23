@@ -118,7 +118,7 @@ export default function HomePage() {
               />
 
               <Link
-                href="/work"
+                href="/free-consultation"
                 className="group mt-5 flex items-center justify-between gap-4 border-b border-border pb-4"
               >
                 <div>
@@ -286,10 +286,10 @@ export default function HomePage() {
               across Noida &amp; Delhi NCR.
             </p>
             <Link
-              href="/work"
+              href="/services"
               className="mt-3 inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-accent transition-colors hover:text-accent-strong"
             >
-              Explore selected work
+              Explore our services
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>

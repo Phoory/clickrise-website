@@ -11,7 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/social-media-marketing-agency-noida",
     "/services",
-    "/work",
     "/about",
     "/blog",
     "/contact",
